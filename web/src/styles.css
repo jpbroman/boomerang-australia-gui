@@ -1,0 +1,158 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #16202e;
+  background: #f2f4f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  display: grid;
+  grid-template-rows: auto minmax(8rem, 1fr) auto;
+  gap: 12px;
+  height: 100vh;
+  padding: 12px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.status {
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.status.online {
+  background: #d8f3dc;
+  color: #1b4332;
+}
+
+.status.offline {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.connect,
+.answer {
+  display: flex;
+  gap: 8px;
+}
+
+.connect {
+  margin-left: auto;
+}
+
+.log {
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #d5dae1;
+  border-radius: 8px;
+  padding: 10px;
+  white-space: pre-wrap;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+.log-line.error {
+  color: #b02a37;
+}
+
+.log-line.finish {
+  font-weight: bold;
+  color: #1b4332;
+}
+
+.choices h2 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 8px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 190px;
+  padding: 12px;
+  border: 2px solid #1f4068;
+  border-radius: 8px;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: #eaf1fb;
+  border-color: #2d6cdf;
+}
+
+.card-site {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.card-label {
+  font-size: 0.85rem;
+}
+
+.card-detail {
+  font-size: 0.75rem;
+  color: #55606e;
+}
+
+.button-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.answer {
+  margin-top: 10px;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 6px 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #b9c0c9;
+  border-radius: 6px;
+}
+
+button {
+  border: 1px solid #1f4068;
+  border-radius: 6px;
+  background: #1f4068;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2d6cdf;
+}

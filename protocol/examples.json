@@ -1,0 +1,48 @@
+{
+  "hello": {"v": 1, "structured": true, "ui": "web"},
+  "message": {"kind": "message", "text": "Connected as Player 0.\n"},
+  "cardPrompt": {
+    "kind": "prompt",
+    "id": "p1",
+    "title": "Choose a card to draft.",
+    "mode": "cards",
+    "choices": [
+      {
+        "id": "A",
+        "label": "The Bungle Bungles",
+        "attributes": {
+          "Number": "1",
+          "Region": "Western Australia",
+          "Collection": "Leaves",
+          "Animal": "-",
+          "Activity": "Indigenous Culture"
+        }
+      },
+      {
+        "id": "B",
+        "label": "The Pinnacles",
+        "attributes": {
+          "Number": "1",
+          "Region": "Western Australia",
+          "Collection": "-",
+          "Animal": "Kangaroos",
+          "Activity": "Sightseeing"
+        }
+      }
+    ],
+    "allowText": true
+  },
+  "numberPrompt": {
+    "kind": "prompt",
+    "id": "p2",
+    "title": "Choose one activity to score. Each activity can be scored once per game.",
+    "mode": "buttons",
+    "choices": [
+      {"id": "0", "label": "Skip", "attributes": {}},
+      {"id": "1", "label": "Bushwalking", "attributes": {"Points": "3"}}
+    ],
+    "allowText": true
+  },
+  "answer": {"id": "p1", "value": "A"},
+  "finish": {"kind": "finish", "text": "Game finished."}
+}

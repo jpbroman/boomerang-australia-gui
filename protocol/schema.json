@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltu.se/boomerang/ui-protocol/v1/schema.json",
+  "title": "Boomerang Australia UI protocol v1",
+  "oneOf": [
+    { "$ref": "#/$defs/hello" },
+    { "$ref": "#/$defs/message" },
+    { "$ref": "#/$defs/prompt" },
+    { "$ref": "#/$defs/answer" },
+    { "$ref": "#/$defs/finish" }
+  ],
+  "$defs": {
+    "hello": {
+      "type": "object",
+      "required": ["v", "structured", "ui"],
+      "properties": {
+        "v": { "const": 1 },
+        "structured": { "const": true },
+        "ui": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "choice": {
+      "type": "object",
+      "required": ["id", "label", "attributes"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "object",
+      "required": ["kind", "text"],
+      "properties": {
+        "kind": { "const": "message" },
+        "text": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "prompt": {
+      "type": "object",
+      "required": ["kind", "id", "title", "mode", "choices", "allowText"],
+      "properties": {
+        "kind": { "const": "prompt" },
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "mode": { "enum": ["cards", "buttons", "text"] },
+        "choices": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/choice" }
+        },
+        "allowText": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "required": ["id", "value"],
+      "properties": {
+        "id": { "type": "string" },
+        "value": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "finish": {
+      "type": "object",
+      "required": ["kind", "text"],
+      "properties": {
+        "kind": { "const": "finish" },
+        "text": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}
