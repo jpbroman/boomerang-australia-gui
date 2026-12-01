@@ -3,7 +3,7 @@
 This folder contains a UI that is independent of which language implements the
 game engine. It talks only to the **v1 UI protocol** described in
 [`protocol/PROTOCOL.md`](protocol/PROTOCOL.md). The same contract is implemented
-by `code-CPP`, `code-Rust` and `code-Python`.
+by `code-CPP`, `code-Rust`, `code-Python` and `code` (Java).
 
 There are two frontends sharing one Python core:
 
